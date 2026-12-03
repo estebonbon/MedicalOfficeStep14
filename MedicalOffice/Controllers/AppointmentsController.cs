@@ -40,7 +40,7 @@ public class AppointmentsController : ElephantController
         ViewData["AppointmentReasonID"] = AppointmentReasonList(true);
 
         //Show how many Reasons for Appointments there are in the system
-        ViewData["HowMany"] = "Totale of " + _context.Appointments.Count() + " appointments records.";
+        ViewData["HowMany"] = "Total of " + _context.Appointments.Count() + " appointments records.";
 
         //Show how many Reasons for Appointments there are in the system
         ViewData["HowManyReasons"] = _context.AppointmentReasons.Count() + " Reasons for Appointments in the System.";
@@ -461,7 +461,7 @@ public class AppointmentsController : ElephantController
     public async Task<IActionResult> InsertFromExcel(IFormFile theExcel)
     {
         string feedBack = string.Empty;
-        if (theExcel != null)
+        if (theExcel != null) //if no file was selected dont even bother
         {
             string mimeType = theExcel.ContentType;
             long fileLength = theExcel.Length;
@@ -472,23 +472,23 @@ public class AppointmentsController : ElephantController
                     ExcelPackage excel;
                     using (var memoryStream = new MemoryStream())
                     {
-                        await theExcel.CopyToAsync(memoryStream);
+                        await theExcel.CopyToAsync(memoryStream); //Copying excel into memory stream
                         excel = new ExcelPackage(memoryStream);
                     }
                     var workSheet = excel.Workbook.Worksheets[0];
-                    var start = workSheet.Dimension.Start;
+                    var start = workSheet.Dimension.Start; //start and end cells to understand how many rows need to be proccesed
                     var end = workSheet.Dimension.End;
                     int successCount = 0;
                     int errorCount = 0;
-                    if (workSheet.Cells[1, 1].Text == "Appointment Reason")
+                    if (workSheet.Cells[1, 1].Text == "Appointment Reason") //Basically checking to make sure the user put in the right page for the application but loking at the nme of the first column in the heading
                     {
-                        for (int row = start.Row + 1; row <= end.Row; row++)
+                        for (int row = start.Row + 1; row <= end.Row; row++) //First row contains the column heading
                         {
                             AppointmentReason appointmentReason = new AppointmentReason();
                             try
                             {
-                                // Row by row...
-                                appointmentReason.ReasonName = workSheet.Cells[row, 1].Text;
+                                // Row by row... incase you needed an int value int.Parse(workSheet.Cells[row, 2].Text)
+                                appointmentReason.ReasonName = workSheet.Cells[row, 1].Text; //This works by Row, which will go in order all the way to the end, and it will always select the first column
                                 _context.AppointmentReasons.Add(appointmentReason);
                                 _context.SaveChanges();
                                 successCount++;
@@ -508,7 +508,7 @@ public class AppointmentsController : ElephantController
                                 }
                                 //Here is the trick to using SaveChanges in a loop.  You must remove the 
                                 //offending object from the cue or it will keep raising the same error.
-                                _context.Remove(appointmentReason);
+                                _context.Remove(appointmentReason); //When save change fails, entity framework core rememeber the object we were trying to save
                             }
                             catch (Exception ex)
                             {

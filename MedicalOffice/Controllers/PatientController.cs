@@ -576,6 +576,11 @@ public class PatientController : ElephantController
 
     }
 
+    [HttpGet] //Retrieving data from the server
+    public JsonResult GetMedicalTrials(int? id) //We only need data to pupulate dropdown list, the ID allows you to preserve the users original suggestion
+    {
+        return Json(MedicalTrialList(id)); //Return the list of Medical Trials to the client as JSON
+    }
     //This is a twist on the PopulateDropDownLists approach
     //  Create methods that return each SelectList separately
     //  and one method to put them all into ViewData.

@@ -15,6 +15,9 @@
         @:</div><hr />
     }
 }
+
+<partial name="_addMedicalTrialModal" />
+
 <form asp-action="Edit" method="post" enctype="multipart/form-data">
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
     <input type="hidden" asp-for="ID" />
@@ -90,12 +93,37 @@
                 </select>
                 <span asp-validation-for="Coverage" class="text-danger"></span>
             </div>
-            <div class="form-group">
+            @* <div class="form-group">
                 <label asp-for="MedicalTrialID" class="control-label"></label>
                 <select asp-for="MedicalTrialID" class="form-control" asp-items="ViewBag.MedicalTrialID">
                     <option value="">None</option>
                 </select>
                 <span asp-validation-for="MedicalTrialID" class="text-danger"></span>
+            </div> *@
+            <div class="form-group">
+                <label asp-for="MedicalTrialID" class="control-label"></label>
+
+                <div class="input-group mb-3">
+
+                    <div class="input-group-prepend">
+                        <button class="btn btn-outline-secondary"
+                                id="nowAddMedicalTrial"
+                                data-bs-toggle="modal"
+                                data-bs-target="#addMedicalTrialModal" @* Clicking this button should trigger this modal *@
+                                type="button">
+                            &#x2795;
+                        </button>
+                    </div>
+
+                    <select asp-for="MedicalTrialID"
+                            class="form-control"
+                            asp-items="ViewBag.MedicalTrialID">
+                        <option value="">None</option>
+                    </select>
+
+                    <span asp-validation-for="MedicalTrialID" class="text-danger"></span>
+
+                </div>
             </div>
             <div class="form-group">
                 <label asp-for="DoctorID" class="control-label"></label>

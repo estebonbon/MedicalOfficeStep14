@@ -1,0 +1,29 @@
+﻿<!-- Modal -->
+<div class="modal fade" id="addMedicalTrialModal" tabindex="-1" role="dialog" aria-labelledby="MedicalTrialModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h4 class="modal-title" id="MedicalTrialModalLabel">Add New Medical Trial</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                @{
+                    var m = new MedicalOffice.Models.MedicalTrial(); /* this creates a new model elemtn for what ever the user inputs in the pop up modal */
+                    <partial name="_MedicalTrialCreate" model="m" />
+                }
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@* A modal is a pop-up window *@
+@* This is a nested partial view (a partial view inside another partial view).
+
+   _addMedicalTrialModal: Responsible for displaying the modal popup.
+   _MedicalTrialCreate: Responsible for displaying the form, input fields,
+   validation messages, and submit button.
+
+   Separating them promotes reusability and separation of responsibilities. *@

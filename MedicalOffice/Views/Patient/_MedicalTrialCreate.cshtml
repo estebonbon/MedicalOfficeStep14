@@ -1,0 +1,25 @@
+﻿@model MedicalOffice.Models.MedicalTrial //Working with medical trail not, not the patient even though this will be in the patients folder
+
+<form asp-controller="MedicalTrial" asp-action="Create" id="createMedicalTrialForm"> @* Must be the create action in the medical trail controller *@
+
+    <div class="text-danger validation-summary-errors">
+        <ul id="ErrorList"></ul>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+
+            <div class="form-group">
+                <label asp-for="TrialName" class="control-label"></label>
+                <textarea asp-for="TrialName" class="form-control"></textarea>
+                <span asp-validation-for="TrialName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Create" id="submitMedicalTrialCreate" class="btn btn-outline-secondary" />
+            </div>
+
+        </div>
+    </div>
+
+</form>

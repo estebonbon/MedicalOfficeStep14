@@ -186,6 +186,9 @@ namespace MedicalOffice.Data.MOMigrations
 
                     b.HasKey("ID");
 
+                    b.HasIndex("TrialName")
+                        .IsUnique();
+
                     b.ToTable("MedicalTrials");
                 });
 

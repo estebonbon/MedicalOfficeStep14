@@ -157,95 +157,74 @@
                 <script type="text/javascript">
 
                     $('#submitMedicalTrialCreate').click(function (event) {
+                        event.preventDefault();
+                        ClearErrors();
 
-                    event.preventDefault();
-                    ClearErrors();
+                        var form = $('#createMedicalTrialForm');
 
-                    var form = $('#createMedicalTrialForm');
+                        if (form.valid()) {
+                            $.ajax({
+                                type: "POST",
+                                url: form.attr('action'),
+                                data: form.serialize(),
+                                success: function () {
+                                    $('#addMedicalTrialModal').modal('hide');
+                                },
 
-                    if (form.valid()) {
-                        $.ajax({
-                            type: "POST",
-                            url: form.attr('action'),
-                            data: form.serialize(),
-                            success: function () {
-                            $('#addMedicalTrialModal').modal('hide');
-                            },
+                                error: function (xhr) { // Note: xhr is the XMLHttpRequest
+                                    var errorMessages = [];
+                                    switch (xhr.status) {
+                                        case 401:
+                                        errorMessages.push("You must be logged in first.");
+                                        break;
 
-                            error: function (xhr) { // Note: xhr is the XMLHttpRequest
-                                var errorMessages = [];
-                                switch (xhr.status) {
-                                    case 401:
-                                    errorMessages.push("You must be logged in first.");
-                                    break;
+                                        case 403:
+                                        errorMessages.push("You are not authorized for this action.");
+                                        break;
 
-                                    case 403:
-                                    errorMessages.push("You are not authorized for this action.");
-                                    break;
+                                        default:
+                                        // Messages coming from the Model State Errors
+                                        // We split on the | delimiter and the .slice removes the last one
+                                        errorMessages = xhr.responseText.split("|").slice(0, -1);
+                                    }
+                        
 
-                                    default:
-                                    // Messages coming from the Model State Errors
-                                    // We split on the | delimiter and the .slice removes the last one
-                                    errorMessages = xhr.responseText.split("|").slice(0, -1);
+                                    // This checks if there are any elements with some content
+                                    // and if not then it provides a default feedback message.
+                                    if (!errorMessages.some((str) => str !== "")) {
+                                        errorMessages.push("Error: Unable to complete operation");
+                                    }
+
+                                    // Put the messages in the ErrorList ul contained in the 'ValidationSummary' div.
+                                    var ul = document.getElementById("ErrorList");
+
+                                    for (var i = 0; i < errorMessages.length; i++) {
+                                        var errorMessage = errorMessages[i];
+                                        var li = document.createElement("li");
+                                        li.innerHTML = errorMessage;
+                                        ul.appendChild(li);
+                                    }
                                 }
-                    
-
-                    // This checks if there are any elements with some content
-                    // and if not then it provides a default feedback message.
-                    if (!errorMessages.some((str) => str !== "")) {
-                    errorMessages.push("Error: Unable to complete operation");
-                    }
-
-                    // Put the messages in the ErrorList ul contained in the 'ValidationSummary' div.
-                    var ul = document.getElementById("ErrorList");
-
-                    for (var i = 0; i < errorMessages.length; i++) {
-                    var errorMessage = errorMessages[i];
-                    var li = document.createElement("li");
-
-                    li.innerHTML = errorMessage;
-                    ul.appendChild(li);
-                    }
-                    }
+                            });
+                        }
+                        return false;
                     });
-                    }
-
-                    return false;
-                    });
-
-
                     $('#addMedicalTrialModal').on('hide.bs.modal', function () {
-
-                    // To clear the data in the popup form
-                    document.getElementById("createMedicalTrialForm").reset();
-
-                    ClearErrors();
-
-                    // Return to the current selected value
-                    var selectedOption = $('#MedicalTrialID').val();
-
-                    refreshDDL(
-                    'MedicalTrialID',
-                    '/Patient/GetMedicalTrials/' + selectedOption,
-                    false,
-                    null,
-                    true,
-                    'None',
-                    true
-                    );
+                        // To clear the data in the popup form
+                        document.getElementById("createMedicalTrialForm").reset();
+                        ClearErrors();
+                        // Return to the current selected value
+                        var selectedOption = $('#MedicalTrialID').val();
+                    refreshDDL('MedicalTrialID', '/Patient/GetMedicalTrials/' + selectedOption, false, null, true,'None',true );
                     });
-
-
                     function ClearErrors() {
+                        // Empty out the list of validation errors if there are any
+                        var ul = document.getElementById("ErrorList");
 
-                    // Empty out the list of validation errors if there are any
-                    var ul = document.getElementById("ErrorList");
-
-                    while (ul.firstChild) {
-                    ul.removeChild(ul.firstChild);
+                        while (ul.firstChild) {
+                            ul.removeChild(ul.firstChild);
+                        }
                     }
-                    }
-
                 </script>
     }
 }

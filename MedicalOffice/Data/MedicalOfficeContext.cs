@@ -146,6 +146,13 @@ namespace MedicalOffice.Data
             modelBuilder.Entity<MedicalTrial>()
             .HasIndex(m => m.TrialName)
             .IsUnique();
+
+            //Add a unique index to the Specialty Name
+            modelBuilder.Entity<Specialty>()
+            .HasIndex(s => s.SpecialtyName)
+            .IsUnique();
+
+
         }
 
         public override int SaveChanges(bool acceptAllChangesOnSuccess)

@@ -363,6 +363,33 @@ public class DoctorController : ElephantController
         ViewData["availOpts"] = new MultiSelectList(available, "ID", "DisplayText");
     }
 
+    [HttpGet]
+    public JsonResult GetSpecialties(string skip) //Specialites to exclude
+    {
+        return Json(SpecialtySelectList(skip));
+    }
+
+    //For Adding Specialty
+    private SelectList SpecialtySelectList(string? skip)
+    {
+        var SpecialtyQuery = _context.Specialties
+            .AsNoTracking();
+
+        if (!String.IsNullOrEmpty(skip))
+        {
+            //Convert the string to an array of integers
+            //so we can make sure we leave them out of the data we download
+            string[] avoidStrings = skip.Split('|');
+            int[] skipKeys = Array.ConvertAll(avoidStrings, s => int.Parse(s));
+
+            SpecialtyQuery = SpecialtyQuery
+                .Where(s => !skipKeys.Contains(s.ID));
+        }
+
+        return new SelectList(SpecialtyQuery.OrderBy(d => d.SpecialtyName.ToLower()),
+            "ID", "SpecialtyName");
+    }
+
     private async Task UpdateDoctorSpecialtiesAsync(string[] selectedOptions, Doctor doctorToUpdate)
     {
         if (selectedOptions == null || selectedOptions.Length == 0)

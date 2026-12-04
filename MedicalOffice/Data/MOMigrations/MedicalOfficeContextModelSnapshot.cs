@@ -350,6 +350,9 @@ namespace MedicalOffice.Data.MOMigrations
 
                     b.HasKey("ID");
 
+                    b.HasIndex("SpecialtyName")
+                        .IsUnique();
+
                     b.ToTable("Specialties");
                 });
 

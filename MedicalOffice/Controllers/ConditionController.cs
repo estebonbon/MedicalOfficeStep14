@@ -1,12 +1,15 @@
 
+using MedicalOffice.CustomControllers;
+using MedicalOffice.Data;
+using MedicalOffice.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using MedicalOffice.Models;
-using MedicalOffice.Data;
-using MedicalOffice.CustomControllers;
 
+[Authorize(Roles = "Admin,Supervisor")]
 public class ConditionController : LookupsController
 {
+
     private readonly MedicalOfficeContext _context;
 
     public ConditionController(MedicalOfficeContext context)

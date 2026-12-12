@@ -4,12 +4,14 @@ using MedicalOffice.Data;
 using MedicalOffice.Models;
 using MedicalOffice.Utilities;
 using MedicalOffice.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 using SkiaSharp;
 
+[Authorize]
 public class PatientController : ElephantController
 {
     private readonly MedicalOfficeContext _context;
@@ -189,6 +191,7 @@ public class PatientController : ElephantController
     }
 
     // GET: PATIENTS/Details/5
+    [Authorize(Roles = "Admin,Supervisor")]
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null)
@@ -227,6 +230,7 @@ public class PatientController : ElephantController
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin,Supervisor")]
     public async Task<IActionResult> Create([Bind("ID,OHIP,FirstName,MiddleName,LastName,DOB,ExpYrVisits,Phone,EMail,Coverage, MedicalTrialID, DoctorID")] Patient patient, string[] selectedOptions, IFormFile? thePicture)
     {
         try
@@ -280,6 +284,7 @@ public class PatientController : ElephantController
     }
 
     // GET: PATIENTS/Edit/5
+    [Authorize(Roles = "Admin,Supervisor")]
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null)
@@ -308,6 +313,7 @@ public class PatientController : ElephantController
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin,Supervisor")]
     public async Task<IActionResult> Edit(int id, string[] selectedOptions, Byte[] RowVersion, string? chkRemoveImage, IFormFile? thePicture)
     {
         //Go get the patient to update
@@ -459,6 +465,7 @@ public class PatientController : ElephantController
     }
 
     // GET: PATIENTS/Delete/5
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null)
@@ -486,6 +493,7 @@ public class PatientController : ElephantController
     // POST: PATIENTS/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> DeleteConfirmed(int? id)
     {
         var patient = await _context.Patients
@@ -577,6 +585,7 @@ public class PatientController : ElephantController
     }
 
     [HttpGet] //Retrieving data from the server
+    [Authorize(Roles = "Admin,Supervisor")]
     public JsonResult GetMedicalTrials(int? id) //We only need data to pupulate dropdown list, the ID allows you to preserve the users original suggestion
     {
         return Json(MedicalTrialList(id)); //Return the list of Medical Trials to the client as JSON

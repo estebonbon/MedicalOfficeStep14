@@ -4,12 +4,13 @@ using MedicalOffice.Data;
 using MedicalOffice.Models;
 using MedicalOffice.Utilities;
 using MedicalOffice.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using Microsoft.EntityFrameworkCore.Storage;
-
+[Authorize]
 public class DoctorController : ElephantController
 {
     private readonly MedicalOfficeContext _context;
@@ -37,6 +38,7 @@ public class DoctorController : ElephantController
     }
 
     // GET: DOCTORS/Details/5
+    [Authorize(Roles = "Admin,Supervisor")]
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null)
@@ -65,6 +67,7 @@ public class DoctorController : ElephantController
     }
 
     // GET: DOCTORS/Create
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Create()
     {
         Doctor doctor = new Doctor();
@@ -77,6 +80,7 @@ public class DoctorController : ElephantController
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin,Supervisor")]
     public async Task<IActionResult> Create([Bind("ID,FirstName,MiddleName,LastName,Patients")] Doctor doctor, string[] selectedOptions, List<IFormFile> theFiles)
     {
         try
@@ -104,6 +108,7 @@ public class DoctorController : ElephantController
     }
 
     // GET: DOCTORS/Edit/5
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null)
@@ -131,6 +136,7 @@ public class DoctorController : ElephantController
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Edit(int id, string[] selectedOptions, List<IFormFile> theFiles)
     {
         //Go get the Doctor to update
@@ -186,6 +192,7 @@ public class DoctorController : ElephantController
     }
 
     // GET: DOCTORS/Delete/5
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null)
@@ -211,6 +218,7 @@ public class DoctorController : ElephantController
     // POST: DOCTORS/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> DeleteConfirmed(int? id)
     {
         var doctor = await _context.Doctors
@@ -252,6 +260,7 @@ public class DoctorController : ElephantController
 
     }
 
+    [Authorize(Roles = "Admin,Supervisor")]
     public PartialViewResult ListOfSpecialtiesDetails(int id) //Think of components, a section of html
     {
         var query = from s in _context.DoctorSpecialties.Include(p => p.Specialty)
@@ -261,6 +270,7 @@ public class DoctorController : ElephantController
         return PartialView("_ListOfSpecialties", query.ToList());
     }
 
+    [Authorize(Roles = "Admin,Supervisor")]
     public PartialViewResult ListOfPatientsDetails(int id)
     {
         var query = from p in _context.Patients
@@ -270,6 +280,7 @@ public class DoctorController : ElephantController
         return PartialView("_ListOfPatients", query.ToList());
     }
 
+    [Authorize(Roles = "Admin,Supervisor")]
     public PartialViewResult ListOfDocumentsDetails(int id)
     {
         var query = from p in _context.DoctorDocuments
@@ -279,6 +290,7 @@ public class DoctorController : ElephantController
         return PartialView("_ListOfDocuments", query.ToList());
     }
 
+    [Authorize(Roles = "Admin,Supervisor")]
     public async Task<FileContentResult> Download(int id)
     {
         var theFile = await _context.UploadedFiles

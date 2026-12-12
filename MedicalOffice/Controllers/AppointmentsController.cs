@@ -4,6 +4,7 @@ using MedicalOffice.Data;
 using MedicalOffice.Models;
 using MedicalOffice.Utilities;
 using MedicalOffice.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -11,7 +12,7 @@ using OfficeOpenXml;
 using OfficeOpenXml.Style;
 using System.Drawing;
 
-
+[Authorize(Roles = "Admin,Supervisor")]
 public class AppointmentsController : ElephantController
 {
     private readonly MedicalOfficeContext _context;

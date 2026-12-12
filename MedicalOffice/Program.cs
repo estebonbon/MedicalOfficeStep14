@@ -26,12 +26,12 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.Requ
 builder.Services.Configure<IdentityOptions>(options =>
 {
     // Password settings.
-    options.Password.RequireDigit = true;
-    options.Password.RequireLowercase = true;
-    options.Password.RequireNonAlphanumeric = true;
-    options.Password.RequireUppercase = true;
-    options.Password.RequiredLength = 6;
-    options.Password.RequiredUniqueChars = 1;
+    options.Password.RequireDigit = true; //one digit
+    options.Password.RequireLowercase = true; //one lowercase
+    options.Password.RequireNonAlphanumeric = true; 
+    options.Password.RequireUppercase = true; // one uppercase
+    options.Password.RequiredLength = 6; //6 characters lonh
+    options.Password.RequiredUniqueChars = 1; //special character
 
     // Lockout settings.
     options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);

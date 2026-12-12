@@ -1,10 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using MedicalOffice.CustomControllers;
+﻿using MedicalOffice.CustomControllers;
 using MedicalOffice.Data;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace MedicalOffice.Controllers
 {
+    [Authorize(Roles = "Admin,Supervisor")]
     public class LookupController : CognizantController
     {
         private readonly MedicalOfficeContext _context;

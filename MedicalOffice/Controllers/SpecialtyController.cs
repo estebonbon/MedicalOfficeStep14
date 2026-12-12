@@ -3,12 +3,15 @@ using MedicalOffice.CustomControllers;
 using MedicalOffice.Data;
 using MedicalOffice.Models;
 using MedicalOffice.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.EntityFrameworkCore;
 
+[Authorize(Roles = "Admin,Supervisor")]
 public class SpecialtyController : LookupsController
 {
+
     private readonly MedicalOfficeContext _context;
 
     public SpecialtyController(MedicalOfficeContext context)

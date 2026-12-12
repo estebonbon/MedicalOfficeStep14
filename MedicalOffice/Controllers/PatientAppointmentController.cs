@@ -3,10 +3,12 @@ using MedicalOffice.CustomControllers;
 using MedicalOffice.Data;
 using MedicalOffice.Models;
 using MedicalOffice.Utilities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 
+[Authorize(Roles = "Admin,Supervisor")]
 public class PatientAppointmentController : ElephantController
 {
     private readonly MedicalOfficeContext _context;

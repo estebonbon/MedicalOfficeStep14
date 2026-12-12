@@ -126,3 +126,9 @@ namespace MedicalOffice.Data
         }
     }
 }
+
+// GetRequiredService retrieves the instructions for connecting
+// our remote controller (DbContext) to the television (database).
+//
+// We then pass those instructions into ApplicationDbContext
+// to create a remote controller that can interact with our database.

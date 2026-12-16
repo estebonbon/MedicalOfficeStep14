@@ -1,5 +1,8 @@
 using MedicalOffice.Data;
+using MedicalOffice.Utilities;
+using MedicalOffice.ViewModels;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
@@ -19,7 +22,7 @@ builder.Services.TryAddSingleton<IHttpContextAccessor, HttpContextAccessor>();
 
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
-builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = false)
+builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
     .AddRoles<IdentityRole>() //Addd this line to add roles
     .AddEntityFrameworkStores<ApplicationDbContext>();
 
@@ -56,6 +59,14 @@ builder.Services.ConfigureApplicationCookie(options =>
 });
 
 builder.Services.AddControllersWithViews();
+
+//Added for the email thing step 25
+builder.Services.AddSingleton<IEmailConfiguration>(
+    builder.Configuration.GetSection("EmailConfiguration").Get<EmailConfiguration>()!
+);
+
+//For the Identity System
+builder.Services.AddTransient<IEmailSender, EmailSender>(); //A new istance if the email sender method will be provided
 
 var app = builder.Build();
 
